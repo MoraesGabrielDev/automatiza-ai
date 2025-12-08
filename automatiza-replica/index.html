@@ -26,7 +26,6 @@
             --accent: #ff1a6e;
             --accent-2: #7a2bff;
             
-            /* Cores Typewriter */
             --type-start: #00f2fe;
             --type-end: #4facfe;
 
@@ -37,7 +36,6 @@
             --glass-border: rgba(255,26,110,0.1);
         }
 
-        /* Light theme overrides */
         .light-theme {
             --bg: #ffffff;
             --text: #1a1a2e;
@@ -59,7 +57,7 @@
             overflow-x: hidden;
         }
 
-        /* --- PRELOADER --- */
+        /* --- PRELOADER (Nome com círculo em volta) --- */
         #preloader {
             position: fixed;
             inset: 0;
@@ -73,8 +71,8 @@
         
         .loader-container {
             position: relative;
-            width: 180px;
-            height: 180px;
+            width: 160px;
+            height: 160px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -85,105 +83,75 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 3px solid transparent;
+            border: 2px solid transparent;
             border-top-color: var(--accent);
             border-right-color: var(--accent-2);
             animation: spin 1.5s linear infinite;
         }
         
-        .preloader-content {
+        .preloader-text {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
             z-index: 2;
             animation: pulse-preloader 1.5s infinite ease-in-out;
+            white-space: nowrap;
         }
-        .preloader-content span:first-child { color: var(--text); }
-        .preloader-content span:last-child { color: var(--accent); }
+        .preloader-text span:first-child { color: var(--text); }
+        .preloader-text span:last-child { color: var(--accent); }
         
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes pulse-preloader {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(0.95); }
-        }
-        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulse-preloader { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
         body.loaded #preloader { opacity: 0; visibility: hidden; }
 
-        /* --- KIT BUSINESS (MODAL & COOKIES) --- */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 200; 
-            display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 1rem;
-        }
+        /* --- KIT BUSINESS --- */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 200; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 1rem; }
         .modal-overlay.open { opacity: 1; visibility: visible; }
-        
-        .modal-card { 
-            background: #151515; border: 1px solid var(--glass-border); padding: 2rem; border-radius: 1.5rem; 
-            width: 100%; max-width: 450px; position: relative; transform: translateY(20px); transition: transform 0.3s; 
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-        }
+        .modal-card { background: #151515; border: 1px solid var(--glass-border); padding: 2rem; border-radius: 1.5rem; width: 100%; max-width: 450px; position: relative; transform: translateY(20px); transition: transform 0.3s; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
         .light-theme .modal-card { background: #fff; }
         .modal-overlay.open .modal-card { transform: translateY(0); }
         .modal-close { position: absolute; top: 1rem; right: 1rem; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
-        
         .form-group { margin-bottom: 1rem; text-align: left; }
         .form-label { display: block; margin-bottom: 0.5rem; color: var(--text); font-weight: 600; font-size: 0.9rem; }
         .form-input { width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.5rem; color: var(--text); outline: none; }
         .light-theme .form-input { background: #f5f5f5; border-color: #ddd; color: #111; }
-
-        .cookie-banner {
-            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(150%);
-            width: 90%; max-width: 800px;
-            background: rgba(15, 15, 17, 0.95); border: 1px solid var(--glass-border);
-            padding: 1.5rem; border-radius: 1rem; z-index: 190;
-            display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-            backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        
+        .cookie-banner { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(150%); width: 90%; max-width: 800px; background: rgba(15, 15, 17, 0.95); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 1rem; z-index: 190; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.5s; }
         .light-theme .cookie-banner { background: rgba(255,255,255,0.95); }
         .cookie-banner.show { transform: translateX(-50%) translateY(0); }
         .cookie-text { font-size: 0.85rem; color: var(--muted); line-height: 1.4; text-align: left; margin: 0; }
         .cookie-banner button { white-space: nowrap; flex-shrink: 0; }
 
-        /* --- SCROLLBAR --- */
-        ::-webkit-scrollbar { width: 10px; }
+        /* --- UI ELEMENTS --- */
+        ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; border: 2px solid var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; border: 2px solid var(--bg); }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
         html { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg); }
 
-        /* --- ANIMAÇÃO SCROLL (Fila) --- */
-        .scroll-hidden { opacity: 0; transform: translateX(-50px); filter: blur(5px); transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .scroll-hidden { opacity: 0; transform: translateX(-30px); filter: blur(5px); transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .scroll-visible { opacity: 1; transform: translateX(0); filter: blur(0); }
         .h-full { height: 100%; display: flex; flex-direction: column; }
 
-        /* --- HEADER --- */
-        header { 
-            position: fixed; top: 0; left: 0; right: 0; z-index: 50; 
-            background: var(--header-bg); backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 29, 119, 0.06);
-            padding: 1rem; transition: all 0.3s ease; height: var(--header-height);
-        }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 29, 119, 0.06); padding: 0 1rem; transition: all 0.3s ease; height: var(--header-height); display: flex; align-items: center; }
         header:hover { background: rgba(11, 11, 12, 0.95); border-bottom-color: rgba(255, 29, 119, 0.18); box-shadow: 0 8px 32px rgba(255, 29, 119, 0.06); }
         .light-theme header:hover { background: rgba(255,255,255,0.95); box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-bottom-color: rgba(122,43,255,0.04); }
         
-        .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
-        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: Poppins, sans-serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease; }
+        .header-inner { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: Poppins, sans-serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease; white-space: nowrap; }
         .logo:hover { transform: scale(1.05); }
         .logo-text-white { color: var(--text); }
         .logo-text-pink { color: var(--accent); animation: logoGlow 2s ease-in-out infinite; }
         @keyframes logoGlow { 0%, 100% { text-shadow: 0 0 8px rgba(255, 26, 110, 0.15); } 50% { text-shadow: 0 0 16px rgba(255, 26, 110, 0.35); } }
         
-        nav { display: flex; gap: 1.5rem; flex: 1; }
-        nav a { color: var(--muted); text-decoration: none; font-weight: 600; position: relative; transition: color 0.3s ease; }
+        nav { display: flex; gap: 1.5rem; }
+        nav a { color: var(--muted); text-decoration: none; font-weight: 600; position: relative; transition: color 0.3s ease; font-size: 0.95rem; }
         nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
         nav a:hover { color: var(--text); }
         nav a:hover::after { width: 100%; }
         
-        .btn { display: inline-block; padding: 0.75rem 1.25rem; border-radius: 0.75rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; background: transparent; }
+        .btn { display: inline-block; padding: 0.75rem 1.25rem; border-radius: 0.75rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; background: transparent; white-space: nowrap; }
         .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.04); transition: left 0.25s ease; z-index: -1; }
         .btn:hover::before { left: 0; }
         .btn-primary { background: var(--accent); color: white; box-shadow: 0 10px 30px rgba(255, 26, 110, 0.22); }
@@ -191,13 +159,10 @@
         .btn-outline { background: rgba(255,255,255,0.02); border: 1.5px solid rgba(255, 26, 110, 0.18); color: var(--accent); transition: all 0.3s ease; }
         .btn-outline:hover { background: rgba(255, 26, 110, 0.06); border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255, 26, 110, 0.08); }
         
-        /* --- BUTTON SHINE --- */
         .btn-shiny { position: relative; overflow: hidden; }
         .btn-shiny::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent); transform: skewX(-25deg); animation: shine 3s infinite; pointer-events: none; }
         @keyframes shine { 0% { left: -100%; } 10% { left: 200%; } 100% { left: 200%; } }
 
-        main { padding-top: 0; }
-        
         /* --- HERO --- */
         .hero { 
             position: relative; min-height: calc(100vh - var(--header-height)); padding-top: var(--header-height);
@@ -212,25 +177,22 @@
         .light-theme .hero .lead { color: #333 !important; }
         .light-theme .logo-text-white { color: #111; }
         
-        h1 { font-family: Poppins, sans-serif; font-size: clamp(2rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.1; margin: 1.5rem 0; color: #fff; position: relative; z-index: 2; animation: slideDownIn 0.8s ease-out; }
+        h1 { font-family: Poppins, sans-serif; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.1; margin: 1.5rem 0; color: #fff; position: relative; z-index: 2; animation: slideDownIn 0.8s ease-out; }
         @keyframes slideDownIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         
         .accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900; }
-        
         .typewriter-text .wrap { background: linear-gradient(135deg, var(--type-start), var(--type-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; border-right: 0.1em solid var(--type-end); padding-right: 5px; animation: blink 0.7s infinite; }
         @keyframes blink { 50% { border-color: transparent; } }
         
         .lead { color: #e9e9ea; margin: 1.5rem 0; position: relative; z-index: 2; font-size: 1.1rem; animation: slideDownIn 0.8s ease-out 0.1s both; font-weight: 500; }
         .hero-ctas { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; position: relative; z-index: 2; animation: slideDownIn 0.8s ease-out 0.2s both; }
 
-        /* --- STATS --- */
         .stats-section { border-bottom: 1px solid rgba(255,255,255,0.05); background: linear-gradient(180deg, var(--bg) 0%, rgba(255,255,255,0.02) 100%); padding: 2.5rem 0; position: relative; z-index: 20; }
         .stats-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; padding: 0 1.5rem; }
         .stat-item h3 { font-size: 2.5rem; font-weight: 800; color: var(--text); margin-bottom: 0.2rem; background: linear-gradient(135deg, #fff 0%, #aaa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .light-theme .stat-item h3 { background: linear-gradient(135deg, #111 0%, #555 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .stat-item p { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* --- MARQUEE --- */
         .logo-marquee-wrapper { background: var(--bg); padding: 2.5rem 0; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.05); position: relative; z-index: 20; }
         .logo-marquee { display: flex; overflow: hidden; position: relative; max-width: 1200px; margin: 0 auto; }
         .logo-marquee::before, .logo-marquee::after { content: ""; position: absolute; top: 0; width: 150px; height: 100%; z-index: 2; pointer-events: none; }
@@ -252,7 +214,6 @@
         .light-theme .section-subtitle { color: #4a4a6a; }
         .eyebrow { color: var(--accent); letter-spacing: 0.3rem; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 1rem; text-align: center; }
         
-        /* --- CARDS (Fixed SVG Icons) --- */
         .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
         .pain-card { background: rgba(255, 26, 110, 0.04); border: 1px solid rgba(255, 26, 110, 0.14); border-radius: 1rem; padding: 2rem; text-align: center; transition: transform 0.1s ease; position: relative; overflow: hidden; cursor: pointer; transform-style: preserve-3d; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .pain-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
@@ -315,7 +276,7 @@
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
         .footer-grid h4 { font-weight: 700; margin-bottom: 1.5rem; color: var(--text); }
         .footer-grid a, .footer-grid li { color: var(--muted); margin-bottom: 0.75rem; font-size: 0.95rem; transition: all 0.3s ease; text-decoration: none; display: block; }
-        .footer-grid a:hover, .footer-grid li:hover { color: var(--accent); transform: translateX(5px); }
+        .footer-grid a:hover { color: var(--accent); transform: translateX(5px); }
         
         .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
         .social-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; transition: all 0.3s ease; color: var(--muted); }
@@ -323,26 +284,35 @@
         .footer-bottom { text-align: center; color: var(--muted); font-size: 0.9rem; padding-top: 2rem; border-top: 1px solid rgba(255, 26, 110, 0.04); }
         
         .chat-btn { position: fixed; bottom: 2rem; right: 2rem; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--accent); border: none; color: white; font-size: 1.5rem; cursor: pointer; z-index: 80; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 10px 30px rgba(255, 26, 110, 0.22); animation: chatBounce 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; display:flex; align-items:center; justify-content:center; }
-        @keyframes chatBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.08); } }
-        .chat-btn:hover { animation: none; transform: scale(1.15) rotate(8deg); box-shadow: 0 25px 60px rgba(255, 26, 110, 0.28); }
         .wa-badge { position: absolute; top: -5px; right: -5px; width: 22px; height: 22px; background: #ff3b30; color: white; font-size: 12px; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: bounce-badge 2s infinite; }
         @keyframes bounce-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
-
-        @media (max-width: 768px) { 
-            .process-timeline::before { display: none; }
-            .cta-buttons { flex-direction: column; }
-            .btn-large { width: 100%; }
+        @keyframes chatBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.08); } }
+        .chat-btn:hover { animation: none; transform: scale(1.15) rotate(8deg); box-shadow: 0 25px 60px rgba(255, 26, 110, 0.28); }
+        
+        /* --- RESPONSIVIDADE ESPECÍFICA (iPhone 14) --- */
+        @media (max-width: 768px) {
+            .header-inner { justify-content: space-between; gap: 0.5rem; }
+            .logo { font-size: 1.2rem; }
+            .btn { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
             nav { display: none; }
-            .hero { min-height: 500px; }
-            h1 { font-size: 2rem; }
+            
+            .hero { padding-top: 130px; padding-bottom: 60px; min-height: auto; }
+            h1 { font-size: 2.2rem; line-height: 1.2; word-break: break-word; }
+            .lead { font-size: 1rem; max-width: 90%; margin-left: auto; margin-right: auto; }
+            
+            .chat-btn { width: 3.5rem; height: 3.5rem; bottom: 1.5rem; right: 1.5rem; font-size: 1.2rem; }
+            
+            .cookie-banner { flex-direction: column; text-align: center; bottom: 1rem; align-items: stretch; }
+            .cookie-banner button { width: 100%; }
             .section { padding: 3rem 1.25rem; }
             .final-cta { padding: 4rem 1.5rem; }
-            .header-inner { gap: 0.75rem; justify-content: space-between; }
             .marquee-content { gap: 2rem; }
             .pain-grid, .benefits-grid, .plans-grid { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; }
-            .cookie-banner { flex-direction: column; text-align: center; bottom: 1rem; align-items: stretch; }
-            .cookie-banner button { width: 100%; }
+            .process-timeline { display: flex; flex-direction: column; }
+            .process-timeline::before { display: none; }
+            .cta-buttons { flex-direction: column; width: 100%; }
+            .btn-large { width: 100%; }
         }
     </style>
 </head>
@@ -350,7 +320,7 @@
     <div id="preloader">
         <div class="loader-container">
             <div class="loader-ring"></div>
-            <div class="preloader-content">
+            <div class="preloader-text">
                 <span>automatiza</span><span>AI</span>
             </div>
         </div>
@@ -380,7 +350,7 @@
     </div>
 
     <div id="cookie-banner" class="cookie-banner">
-        <p class="cookie-text">Utilizamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa política de privacidade.</p>
+        <p class="cookie-text">Utilizamos cookies para melhorar sua experiência e oferecer conteúdo personalizado. Ao continuar navegando, você concorda com nossa política de privacidade.</p>
         <button class="btn btn-primary" onclick="acceptCookies()">Aceitar Cookies</button>
     </div>
 
@@ -399,7 +369,7 @@
             </nav>
             <div style="display:flex; gap:0.75rem; align-items:center;">
                 <a href="#contato" onclick="openModal(); return false;" class="btn btn-primary" style="padding:0.7rem 1rem;">Fale Conosco</a>
-                <button id="theme-toggle" class="btn btn-outline" aria-label="Alternar tema" title="Alternar tema"></button>
+                <button id="theme-toggle" class="btn btn-outline" aria-label="Alternar tema" title="Alternar tema" style="padding:0.7rem; display:flex; align-items:center; justify-content:center;"></button>
             </div>
         </div>
     </header>
@@ -554,8 +524,6 @@
             <section class="section">
                 <span class="eyebrow">Para Todos</span>
                 <h2 class="section-title">Quem usa <span class="accent">automação?</span></h2>
-                <p class="section-subtitle">Qualquer empresa que quer escalar o atendimento e aumentar vendas.</p>
-                
                 <div class="audience-grid">
                     <div class="audience-badge scroll-hidden"><p>E-commerce</p></div><div class="audience-badge scroll-hidden"><p>Agências</p></div><div class="audience-badge scroll-hidden"><p>Restaurantes</p></div><div class="audience-badge scroll-hidden"><p>Barbearias</p></div><div class="audience-badge scroll-hidden"><p>Clínicas</p></div><div class="audience-badge scroll-hidden"><p>Prestadores</p></div><div class="audience-badge scroll-hidden"><p>Tech</p></div><div class="audience-badge scroll-hidden"><p>WhatsApp Business</p></div><div class="audience-badge scroll-hidden"><p>Times Comerciais</p></div><div class="audience-badge scroll-hidden"><p>Suporte</p></div>
                 </div>
@@ -566,8 +534,6 @@
             <section class="section">
                 <span class="eyebrow">Passo a Passo</span>
                 <h2 class="section-title">Como criamos sua <span class="accent">automação</span></h2>
-                <p class="section-subtitle">Um processo simples e eficiente em 6 etapas.</p>
-                
                 <div class="process-timeline">
                     <div class="process-step scroll-hidden"><div class="step-number">1</div><h3>Diagnóstico</h3><p>Identificamos seus processos</p></div>
                     <div class="process-step scroll-hidden"><div class="step-number">2</div><h3>Desenho</h3><p>Criamos o mapa do fluxo</p></div>
@@ -607,7 +573,6 @@
         <section class="final-cta">
             <h2 class="section-title">Pronto para automatizar seu <span class="accent">negócio?</span></h2>
             <p class="section-subtitle">Aumente produtividade, reduza custos e pare de perder tempo com tarefas repetitivas.</p>
-            
             <div class="cta-buttons">
                 <a href="#" onclick="openModal(); return false;" class="btn btn-primary btn-large btn-shiny">Quero minha automação agora</a>
                 <a href="#" class="btn btn-outline btn-large">Falar pelo WhatsApp</a>
