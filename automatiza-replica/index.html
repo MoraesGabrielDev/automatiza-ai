@@ -6,16 +6,10 @@
     
     <title>Automatiza AI - Automação Inteligente Para Seu Negócio</title>
     <meta name="description" content="Automatiza AI - Transforme seu negócio com automação inteligente, Chatbots e IA. Reduza custos operacionais e escale suas vendas hoje mesmo.">
-    <meta name="keywords" content="automação, IA, inteligência artificial, chatbot, vendas, negócios, produtividade">
-    <meta name="author" content="Automatiza AI">
-
-    <meta property="og:type" content="website">
     <meta property="og:title" content="Automatiza AI - O Futuro da Automação">
     <meta property="og:description" content="Pare de perder tempo com tarefas manuais. Transforme processos em lucro com nossa IA.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1200&q=80">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Automatiza AI - Automação Inteligente">
-    <meta property="twitter:description" content="Escale seu negócio com automação inteligente.">
+    <meta property="og:type" content="website">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 
@@ -334,27 +328,19 @@
         .wa-badge { position: absolute; top: -5px; right: -5px; width: 22px; height: 22px; background: #ff3b30; color: white; font-size: 12px; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: bounce-badge 2s infinite; }
         @keyframes bounce-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 
-        /* --- RESPONSIVIDADE FINAL --- */
         @media (max-width: 768px) { 
-            .header-inner { gap: 0.5rem; } /* Tighten gap */
-            .logo { font-size: 1.2rem; } /* Smaller logo */
-            .btn { padding: 0.6rem 0.9rem; font-size: 0.9rem; } /* Smaller buttons in header */
-            
-            .hero { min-height: auto; padding-top: 140px; padding-bottom: 60px; }
-            h1 { font-size: 2.4rem; line-height: 1.1; } /* Adjusted H1 */
-            .lead { font-size: 1rem; max-width: 90%; margin-left: auto; margin-right: auto; }
-
             .process-timeline::before { display: none; }
             .cta-buttons { flex-direction: column; }
             .btn-large { width: 100%; }
             nav { display: none; }
+            .hero { min-height: 500px; }
+            h1 { font-size: 2rem; }
             .section { padding: 3rem 1.25rem; }
             .final-cta { padding: 4rem 1.5rem; }
-            .header-inner { justify-content: space-between; }
+            .header-inner { gap: 0.75rem; justify-content: space-between; }
             .marquee-content { gap: 2rem; }
             .pain-grid, .benefits-grid, .plans-grid { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; }
-            /* Cookie Banner Fix Mobile */
             .cookie-banner { flex-direction: column; text-align: center; bottom: 1rem; align-items: stretch; }
             .cookie-banner button { width: 100%; }
         }
@@ -364,7 +350,7 @@
     <div id="preloader">
         <div class="loader-container">
             <div class="loader-ring"></div>
-            <div class="preloader-text">
+            <div class="preloader-content">
                 <span>automatiza</span><span>AI</span>
             </div>
         </div>
@@ -395,7 +381,7 @@
 
     <div id="cookie-banner" class="cookie-banner">
         <p class="cookie-text">Utilizamos cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa política de privacidade.</p>
-        <button class="btn btn-primary" onclick="acceptCookies()" style="padding:0.6rem 1.2rem; font-size:0.9rem;">Aceitar</button>
+        <button class="btn btn-primary" onclick="acceptCookies()">Aceitar Cookies</button>
     </div>
 
     <header>
@@ -431,7 +417,7 @@
                 </h1>
                 <p class="lead" style="max-width: 700px; margin: 1.5rem auto;">Transforme seus processos com inteligência artificial. Automatize tarefas, otimize resultados e escale seu negócio.</p>
                 <div class="hero-ctas" style="gap: 1.25rem;">
-                    <a href="#" onclick="openModal(); return false;" class="btn btn-primary btn-shiny" style="padding: 1rem 2rem; font-size: 1rem;">Quero um teste gratuito</a>
+                    <a href="#dores" onclick="openModal(); return false;" class="btn btn-primary btn-shiny" style="padding: 1rem 2rem; font-size: 1rem;">Quero um teste gratuito</a>
                 </div>
             </div>
         </section>
@@ -568,6 +554,8 @@
             <section class="section">
                 <span class="eyebrow">Para Todos</span>
                 <h2 class="section-title">Quem usa <span class="accent">automação?</span></h2>
+                <p class="section-subtitle">Qualquer empresa que quer escalar o atendimento e aumentar vendas.</p>
+                
                 <div class="audience-grid">
                     <div class="audience-badge scroll-hidden"><p>E-commerce</p></div><div class="audience-badge scroll-hidden"><p>Agências</p></div><div class="audience-badge scroll-hidden"><p>Restaurantes</p></div><div class="audience-badge scroll-hidden"><p>Barbearias</p></div><div class="audience-badge scroll-hidden"><p>Clínicas</p></div><div class="audience-badge scroll-hidden"><p>Prestadores</p></div><div class="audience-badge scroll-hidden"><p>Tech</p></div><div class="audience-badge scroll-hidden"><p>WhatsApp Business</p></div><div class="audience-badge scroll-hidden"><p>Times Comerciais</p></div><div class="audience-badge scroll-hidden"><p>Suporte</p></div>
                 </div>
@@ -578,6 +566,8 @@
             <section class="section">
                 <span class="eyebrow">Passo a Passo</span>
                 <h2 class="section-title">Como criamos sua <span class="accent">automação</span></h2>
+                <p class="section-subtitle">Um processo simples e eficiente em 6 etapas.</p>
+                
                 <div class="process-timeline">
                     <div class="process-step scroll-hidden"><div class="step-number">1</div><h3>Diagnóstico</h3><p>Identificamos seus processos</p></div>
                     <div class="process-step scroll-hidden"><div class="step-number">2</div><h3>Desenho</h3><p>Criamos o mapa do fluxo</p></div>
@@ -617,6 +607,7 @@
         <section class="final-cta">
             <h2 class="section-title">Pronto para automatizar seu <span class="accent">negócio?</span></h2>
             <p class="section-subtitle">Aumente produtividade, reduza custos e pare de perder tempo com tarefas repetitivas.</p>
+            
             <div class="cta-buttons">
                 <a href="#" onclick="openModal(); return false;" class="btn btn-primary btn-large btn-shiny">Quero minha automação agora</a>
                 <a href="#" class="btn btn-outline btn-large">Falar pelo WhatsApp</a>
