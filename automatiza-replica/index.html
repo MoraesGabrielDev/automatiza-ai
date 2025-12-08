@@ -26,8 +26,9 @@
             --accent: #ff1a6e;
             --accent-2: #7a2bff;
             
-            --type-start: #00f2fe;
-            --type-end: #4facfe;
+            /* CORES AJUSTADAS PARA A MARCA (ROSA/ROXO) */
+            --type-start: #ff1a6e;
+            --type-end: #7a2bff;
 
             --header-bg: rgba(11, 11, 12, 0.85);
             --section-odd: #0b0b0c;
@@ -182,13 +183,13 @@
         
         .accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900; }
         
-        /* Cor do typewriter com gradiente */
+        /* COR DO TEXTO DINÂMICO = COR DO SITE (ROSA/ROXO) */
         .typewriter-text .wrap { 
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            border-right: 0.1em solid var(--accent); 
+            background: linear-gradient(135deg, var(--type-start), var(--type-end)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            border-right: 0.1em solid var(--type-start); 
             padding-right: 5px; 
             animation: blink 0.7s infinite; 
         }
@@ -294,11 +295,11 @@
         .footer-bottom { text-align: center; color: var(--muted); font-size: 0.9rem; padding-top: 2rem; border-top: 1px solid rgba(255, 26, 110, 0.04); }
         
         .chat-btn { position: fixed; bottom: 2rem; right: 2rem; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--accent); border: none; color: white; font-size: 1.5rem; cursor: pointer; z-index: 80; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 10px 30px rgba(255, 26, 110, 0.22); animation: chatBounce 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; display:flex; align-items:center; justify-content:center; }
-        .wa-badge { position: absolute; top: -5px; right: -5px; width: 22px; height: 22px; background: #ff3b30; color: white; font-size: 12px; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: bounce-badge 2s infinite; }
-        @keyframes bounce-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
         @keyframes chatBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.08); } }
         .chat-btn:hover { animation: none; transform: scale(1.15) rotate(8deg); box-shadow: 0 25px 60px rgba(255, 26, 110, 0.28); }
-        
+        .wa-badge { position: absolute; top: -5px; right: -5px; width: 22px; height: 22px; background: #ff3b30; color: white; font-size: 12px; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: bounce-badge 2s infinite; }
+        @keyframes bounce-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
         /* --- RESPONSIVIDADE ESPECÍFICA (iPhone 14) --- */
         @media (max-width: 768px) {
             .header-inner { justify-content: space-between; gap: 0.5rem; }
@@ -308,9 +309,9 @@
             
             .hero { padding-top: 130px; padding-bottom: 60px; min-height: auto; }
             
-            /* AJUSTE DO TAMANHO DA FONTE NO CELULAR */
-            h1 { font-size: 1.8rem; line-height: 1.1; margin: 1rem 0; }
-            h1 .typewrite { font-size: 1.8rem !important; }
+            /* AJUSTE DO TAMANHO DA FONTE NO CELULAR PARA NÃO QUEBRAR PALAVRAS */
+            h1 { font-size: 1.9rem; line-height: 1.1; margin: 1rem 0; word-break: normal; }
+            h1 .typewrite { font-size: 1.9rem !important; }
 
             .lead { font-size: 1rem; max-width: 90%; margin-left: auto; margin-right: auto; }
             
