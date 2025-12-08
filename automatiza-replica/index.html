@@ -57,7 +57,7 @@
             overflow-x: hidden;
         }
 
-        /* --- PRELOADER (Nome com círculo em volta) --- */
+        /* --- PRELOADER --- */
         #preloader {
             position: fixed;
             inset: 0;
@@ -181,7 +181,17 @@
         @keyframes slideDownIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         
         .accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900; }
-        .typewriter-text .wrap { color: var(--accent); border-right: 0.1em solid var(--accent); padding-right: 5px; animation: blink 0.7s infinite; }
+        
+        /* Cor do typewriter com gradiente */
+        .typewriter-text .wrap { 
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-right: 0.1em solid var(--accent); 
+            padding-right: 5px; 
+            animation: blink 0.7s infinite; 
+        }
         @keyframes blink { 50% { border-color: transparent; } }
         
         .lead { color: #e9e9ea; margin: 1.5rem 0; position: relative; z-index: 2; font-size: 1.1rem; animation: slideDownIn 0.8s ease-out 0.1s both; font-weight: 500; }
@@ -297,7 +307,11 @@
             nav { display: none; }
             
             .hero { padding-top: 130px; padding-bottom: 60px; min-height: auto; }
-            h1 { font-size: 2.2rem; line-height: 1.2; word-break: break-word; }
+            
+            /* AJUSTE DO TAMANHO DA FONTE NO CELULAR */
+            h1 { font-size: 1.8rem; line-height: 1.1; margin: 1rem 0; }
+            h1 .typewrite { font-size: 1.8rem !important; }
+
             .lead { font-size: 1rem; max-width: 90%; margin-left: auto; margin-right: auto; }
             
             .chat-btn { width: 3.5rem; height: 3.5rem; bottom: 1.5rem; right: 1.5rem; font-size: 1.2rem; }
@@ -379,10 +393,11 @@
             <div style="position: relative; z-index: 10; max-width: 950px; padding: 0 2rem;">
                 <p style="color: #e9e9ea; letter-spacing: 0.35rem; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; animation: slideDownIn 0.8s ease-out;">Automação Inteligente</p>
                 <h1 style="font-size: 4rem; line-height: 1.15; margin: 1.5rem 0; font-weight: 800;">
-                    O FUTURO DA AUTOMAÇÃO<br/>
-                    <span class="typewriter-text typewrite" data-period="2000" data-type='[ "é agora", "é seu", "é automático" ]' style="font-size: 4rem; display: inline-block;">
+                    SINTA O <br/>
+                    <span class="typewriter-text typewrite" data-period="2000" data-type='[ "FUTURO", "RESULTADO", "POTENCIAL" ]' style="font-size: 4rem; display: inline-block;">
                         <span class="wrap"></span>
-                    </span>
+                    </span><br/>
+                    DA AUTOMAÇÃO
                 </h1>
                 <p class="lead" style="max-width: 700px; margin: 1.5rem auto;">Transforme seus processos com inteligência artificial. Automatize tarefas, otimize resultados e escale seu negócio.</p>
                 <div class="hero-ctas" style="gap: 1.25rem;">
