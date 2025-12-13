@@ -30,7 +30,7 @@
             --type-start: #00f2fe;
             --type-end: #4facfe;
 
-            --header-bg: rgba(11, 11, 12, 0.85);
+            ---bg: rgba(11, 11, 12, 0.85);
             --section-odd: #0b0b0c;
             --section-even: #1a0a1f;
             --card-bg: rgba(255,255,255,0.02);
@@ -43,7 +43,7 @@
             --muted: #5a5a5a;
             --accent: #ff1a6e;
             --accent-2: #6b3bff;
-            --header-bg: rgba(255,255,255,0.8);
+            ---bg: rgba(255,255,255,0.8);
             --section-odd: #ffffff;
             --section-even: #fbf6ff;
             --card-bg: rgba(10,10,10,0.03);
@@ -148,11 +148,11 @@
         .scroll-visible { opacity: 1; transform: translateX(0); filter: blur(0); }
         .h-full { height: 100%; display: flex; flex-direction: column; }
 
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 29, 119, 0.06); padding: 0 1rem; transition: all 0.3s ease; height: var(--header-height); display: flex; align-items: center; }
-        header:hover { background: rgba(11, 11, 12, 0.95); border-bottom-color: rgba(255, 29, 119, 0.18); box-shadow: 0 8px 32px rgba(255, 29, 119, 0.06); }
-        .light-theme header:hover { background: rgba(255,255,255,0.95); box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-bottom-color: rgba(122,43,255,0.04); }
+         { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(---bg); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 29, 119, 0.06); padding: 0 1rem; transition: all 0.3s ease; height: var(---height); display: flex; align-items: center; }
+        :hover { background: rgba(11, 11, 12, 0.95); border-bottom-color: rgba(255, 29, 119, 0.18); box-shadow: 0 8px 32px rgba(255, 29, 119, 0.06); }
+        .light-theme :hover { background: rgba(255,255,255,0.95); box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-bottom-color: rgba(122,43,255,0.04); }
         
-        .header-inner { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .-inner { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
         .logo { display: flex; align-items: center; gap: 0.5rem; font-family: Poppins, sans-serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease; white-space: nowrap; }
         .logo:hover { transform: scale(1.05); }
         .logo-text-white { color: var(--text); }
@@ -179,7 +179,7 @@
 
         /* --- HERO --- */
         .hero { 
-            position: relative; min-height: calc(100vh - var(--header-height)); padding-top: var(--header-height);
+            position: relative; min-height: calc(100vh - var(---height)); padding-top: var(---height);
             display: flex; align-items: center; justify-content: center; text-align: center;
             background-color: var(--bg);
             background-image: url('https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2832&auto=format&fit=crop');
@@ -315,7 +315,7 @@
         
         /* --- RESPONSIVIDADE ESPECÍFICA (iPhone 14 e Telas Menores) --- */
         @media (max-width: 768px) {
-            .header-inner { justify-content: space-between; gap: 0.5rem; }
+            .-inner { justify-content: space-between; gap: 0.5rem; }
             .logo { font-size: 1.2rem; }
             .btn { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
             nav { display: none; }
@@ -382,11 +382,10 @@
         <button class="btn btn-primary" onclick="acceptCookies()">Aceitar Cookies</button>
     </div>
 
-    <header>
+    <>
         <div class="header-inner">
             <a href="#" class="logo" aria-label="Automatiza AI">
-                <span class="logo-text-white">automatiz</span>
-                <span class="logo-text-pink">AI</span>
+                <span class="logo-text-white">automatiz</span><span class="logo-text-pink">AI</span>
             </a>
             <nav>
                 <a href="#inicio">Início</a>
